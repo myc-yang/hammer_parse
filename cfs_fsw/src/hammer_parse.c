@@ -1,0 +1,72 @@
+/************************************************************************
+ * Copyright and license info...
+ ************************************************************************/
+
+/**
+ * @file
+ *   Sample CFS library
+ */
+
+/*************************************************************************
+** Includes
+*************************************************************************/
+#include "hammer_parse_version.h"
+#include "hammer_parse_internal.h"
+
+#include "cfe_config.h"
+
+/* for "strncpy()" */
+#include <string.h>
+
+/*************************************************************************
+** Private Data Structures
+*************************************************************************/
+char HAMMER_PARSE_Buffer[HAMMER_PARSE_BUFFER_SIZE];
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/*                                                                 */
+/* Library Initialization Routine                                  */
+/* cFE requires that a library have an initialization routine      */
+/*                                                                 */
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+int32 HAMMER_PARSE_Init(void)
+{
+    char VersionString[HAMMER_PARSE_CFG_MAX_VERSION_STR_LEN];
+
+    /*
+     * Call a C library function, like strcpy(), and test its result.
+     *
+     * This is primary for a unit test example, to have more than
+     * one code path to exercise.
+     *
+     * The specification for strncpy() indicates that it should return
+     * the pointer to the destination buffer, so it should be impossible
+     * for this to ever fail when linked with a compliant C library.
+     */
+    if (strncpy(HAMMER_PARSE_Buffer, "HAMMER_PARSE DATA", sizeof(HAMMER_PARSE_Buffer) - 1) != HAMMER_PARSE_Buffer)
+    {
+        return CFE_STATUS_NOT_IMPLEMENTED;
+    }
+
+    /* ensure termination */
+    HAMMER_PARSE_Buffer[sizeof(HAMMER_PARSE_Buffer) - 1] = 0;
+
+    // CFE_Config_GetVersionString(VersionString, HAMMER_PARSE_CFG_MAX_VERSION_STR_LEN, "Sample Lib",
+    //     HAMMER_PARSE_VERSION, HAMMER_PARSE_BUILD_CODENAME, HAMMER_PARSE_LAST_OFFICIAL);
+
+    // OS_printf("HAMMER PARSE Initialized.%s\n", VersionString);
+
+    return CFE_SUCCESS;
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/*                                                                 */
+/* Hammer Parser function                                          */
+/*                                                                 */
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+int32 HAMMER_PARSE_Function(void)
+{
+    // OS_printf("HAMMER_PARSE_Function called, buffer=\'%s\'\n", HAMMER_PARSE_Buffer);
+
+    return CFE_SUCCESS;
+}
