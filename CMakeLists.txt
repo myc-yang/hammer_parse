@@ -2,8 +2,14 @@ project(HAMMER_PARSE C)
 
 file(GLOB_RECURSE APP_SRC_FILES
     "code/src/*.c"
-    "crc/*.c"
 )
+
+# Remove test files
+list(FILTER APP_SRC_FILES EXCLUDE REGEX "/code/src/t_benchmark.c")
+list(FILTER APP_SRC_FILES EXCLUDE REGEX "/code/src/t_bitreader.c")
+list(FILTER APP_SRC_FILES EXCLUDE REGEX "/code/src/t_misc.c")
+list(FILTER APP_SRC_FILES EXCLUDE REGEX "/code/src/test_suite.c")
+list(FILTER APP_SRC_FILES EXCLUDE REGEX "/code/src/platform_bsdlike.c")
 
 list(APPEND APP_SRC_FILES cfs_fsw/src/hammer_parse.c)
 
@@ -31,8 +37,7 @@ target_include_directories(hammer_parse PUBLIC
   code/src/backends
   code/src/parsers
   code/src
-  code
-  crc)
+  code)
 
 if (ENABLE_UNIT_TESTS)
   add_subdirectory(ut-stubs)
