@@ -1,3 +1,3 @@
 [submodule "code"]
 	path = code
-	url = https://github.com/riversideresearch/hammer
+	url = https://github.com/myc-yang/hammer.git
