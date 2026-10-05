@@ -51,10 +51,14 @@ int32 HAMMER_PARSE_Init(void)
     /* ensure termination */
     HAMMER_PARSE_Buffer[sizeof(HAMMER_PARSE_Buffer) - 1] = 0;
 
-    // CFE_Config_GetVersionString(VersionString, HAMMER_PARSE_CFG_MAX_VERSION_STR_LEN, "Sample Lib",
-    //     HAMMER_PARSE_VERSION, HAMMER_PARSE_BUILD_CODENAME, HAMMER_PARSE_LAST_OFFICIAL);
+    snprintf(VersionString,
+             HAMMER_PARSE_CFG_MAX_VERSION_STR_LEN,
+             "%s.%s.%s",
+             HAMMER_PARSE_MAJOR_VERSION,
+             HAMMER_PARSE_MINOR_VERSION,
+             HAMMER_PARSE_REVISION);
 
-    // OS_printf("HAMMER PARSE Initialized.%s\n", VersionString);
+    OS_printf("HAMMER PARSE Initialized. v%s\n", VersionString);
 
     return CFE_SUCCESS;
 }

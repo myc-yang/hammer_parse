@@ -20,9 +20,9 @@
 /*
  * Version Macros, see \ref cfsversions for definitions.
  */
-#define HAMMER_PARSE_MAJOR_VERSION 1  /*!< @brief Major version number */
-#define HAMMER_PARSE_MINOR_VERSION 1  /*!< @brief Minor version number */
-#define HAMMER_PARSE_REVISION      0  /*!< @brief Revision version number. Value of 0 indicates a development version.*/
+#define HAMMER_PARSE_MAJOR_VERSION "3"  /*!< @brief Major version number */
+#define HAMMER_PARSE_MINOR_VERSION "5"  /*!< @brief Minor version number */
+#define HAMMER_PARSE_REVISION      "0"  /*!< @brief Revision version number. Value of 0 indicates a development version.*/
 
 /**
  * @brief Last official release.
