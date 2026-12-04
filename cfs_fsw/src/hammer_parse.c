@@ -29,6 +29,10 @@
     #error "Both RTEMS_BUILD and STATIC_BUILD must be defined together, or neither should be defined"
 #endif
 
+#if defined(RTEMS_BUILD) && defined(STATIC_BUILD)
+osal_id_t parse_pool_mutex_id;
+#endif
+
 /*************************************************************************
 ** Private Data Structures
 *************************************************************************/
@@ -45,12 +49,15 @@ int32 HAMMER_PARSE_Init(void)
     char VersionString[HAMMER_PARSE_CFG_MAX_VERSION_STR_LEN];
 
     /*
-    ** Initializes static allocation pools and default allocators
+    ** Initializes static allocation pools, default allocators, and Mutex
     */
 #if defined(RTEMS_BUILD) && defined(STATIC_BUILD)
     h_static_alloc_init();
     h_default_allocator = h_grammar_allocator;
     h_default_parse_allocator = h_parse_allocator;
+
+    /* Create Mutex to protect parse pool */
+    OS_MutSemCreate(&parse_pool_mutex_id, "Parse Pool Mutex", 0);
 #endif
 
     /*
