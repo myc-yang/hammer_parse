@@ -18,6 +18,17 @@
 /* for "strncpy()" */
 #include <string.h>
 
+#include "hammer.h"
+
+#if defined(RTEMS_BUILD) && defined(STATIC_BUILD)
+#include "static_alloc.h"
+#elif !defined(RTEMS_BUILD) && !defined(STATIC_BUILD)
+    // Neither are defined - this is OK
+#else
+    // Error: One is defined but not the other
+    #error "Both RTEMS_BUILD and STATIC_BUILD must be defined together, or neither should be defined"
+#endif
+
 /*************************************************************************
 ** Private Data Structures
 *************************************************************************/
@@ -32,6 +43,15 @@ char HAMMER_PARSE_Buffer[HAMMER_PARSE_BUFFER_SIZE];
 int32 HAMMER_PARSE_Init(void)
 {
     char VersionString[HAMMER_PARSE_CFG_MAX_VERSION_STR_LEN];
+
+    /*
+    ** Initializes static allocation pools and default allocators
+    */
+#if defined(RTEMS_BUILD) && defined(STATIC_BUILD)
+    h_static_alloc_init();
+    h_default_allocator = h_grammar_allocator;
+    h_default_parse_allocator = h_parse_allocator;
+#endif
 
     /*
      * Call a C library function, like strcpy(), and test its result.
